@@ -1,0 +1,14 @@
+[tools]
+buf = 'latest'
+
+[tasks.lint]
+description = "Run linter"
+dir = "{{config_root}}"
+run = "buf lint"
+alias = "l"
+
+[tasks.fmt]
+description = "Run formatter"
+dir = "{{config_root}}"
+run = "buf format -w"
+alias = "f"

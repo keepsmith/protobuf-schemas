@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package agent.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
+
+message PostMetricsRequest {
+  google.protobuf.Timestamp timestamp = 1;
+}
+
+message PostMetricsResponse {}
+
+service MetricsService {
+  rpc PostMetrics(PostMetricsRequest) returns (PostMetricsResponse) {}
+}
