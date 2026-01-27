@@ -6,8 +6,44 @@ import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
 
+enum CloudProvider {
+  CLOUD_PROVIDER_UNSPECIFIED = 0;
+  CLOUD_PROVIDER_AWS = 1;
+}
+
+message DiskUsage {
+  string path = 1;
+  uint64 total = 2;
+  uint64 used = 3;
+}
+
+message Metrics {
+  double cpu_percent = 1;
+  uint64 memory_used_bytes = 2;
+  uint64 memory_total_bytes = 3;
+  repeated DiskUsage disk_usages = 4;
+  double load_avg_1m = 5;
+  double load_avg_5m = 6;
+  double load_avg_15m = 7;
+  uint64 network_bytes_sent = 8;
+  uint64 network_bytes_received = 9;
+  string custom_metrics_json = 10;
+  google.protobuf.Timestamp timestamp = 11;
+}
+
+message Node {
+  string hostname = 1;
+  string private_ipv4 = 2;
+  CloudProvider cloud_provider = 3;
+  string cloud_instance_id = 4;
+  string cloud_region = 5;
+}
+
 message PostMetricsRequest {
-  google.protobuf.Timestamp timestamp = 1;
+  string stack_id = 1;
+  string agent_version = 2;
+  Node node = 3;
+  repeated Metrics metrics = 4;
 }
 
 message PostMetricsResponse {}
