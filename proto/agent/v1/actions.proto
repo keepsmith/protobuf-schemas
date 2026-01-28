@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package agent.v1;
+
+import "agent/v1/shared.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
+
+message Node {
+  CloudProvider cloud_provider = 1;
+  string cloud_instance_id = 2;
+}
+
+enum ActionOutcome {
+  ACTION_OUTCOME_UNSPECIFIED = 0;
+  ACTION_OUTCOME_SUCCESS = 1;
+  ACTION_OUTCOME_FAILED = 2;
+}
+
+message RecordActionOutcomeRequest {
+  string action_id = 1;
+  string action_type = 2; // stack-specific
+  string stack_id = 3;
+  ActionOutcome outcome = 4;
+  string labels_json = 5;
+  string error = 6;
+  Node node = 7;
+  google.protobuf.Timestamp timestamp = 8;
+}
+
+message RecordActionOutcomeResponse {}
+
+service ActionsService {
+  rpc RecordActionOutcome(RecordActionOutcomeRequest) returns (RecordActionOutcomeResponse) {}
+}

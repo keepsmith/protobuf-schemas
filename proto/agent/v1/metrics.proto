@@ -2,14 +2,10 @@ syntax = "proto3";
 
 package agent.v1;
 
+import "agent/v1/shared.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
-
-enum CloudProvider {
-  CLOUD_PROVIDER_UNSPECIFIED = 0;
-  CLOUD_PROVIDER_AWS = 1;
-}
 
 message DiskUsage {
   string path = 1;
@@ -31,7 +27,7 @@ message Metrics {
   google.protobuf.Timestamp timestamp = 11;
 }
 
-message Node {
+message NodeInfo {
   string hostname = 1;
   string private_ipv4 = 2;
   CloudProvider cloud_provider = 3;
@@ -42,7 +38,7 @@ message Node {
 message PostMetricsRequest {
   string stack_id = 1;
   string agent_version = 2;
-  Node node = 3;
+  NodeInfo node_info = 3;
   repeated Metrics metrics = 4;
 }
 

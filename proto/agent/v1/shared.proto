@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package agent.v1;
+
+option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
+
+enum CloudProvider {
+  CLOUD_PROVIDER_UNSPECIFIED = 0;
+  CLOUD_PROVIDER_AWS = 1;
+}
