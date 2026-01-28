@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+message SnapshotConfig {
+  int32 periodic_interval_seconds = 1;
+}
+
+message Config {
+  SnapshotConfig snapshot_config = 1;
+}

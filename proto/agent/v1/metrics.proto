@@ -5,8 +5,6 @@ package agent.v1;
 import "agent/v1/shared.proto";
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
-
 message DiskUsage {
   string path = 1;
   uint64 total = 2;

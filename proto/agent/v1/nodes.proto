@@ -3,9 +3,8 @@ syntax = "proto3";
 package agent.v1;
 
 import "agent/v1/shared.proto";
+import "agent/v1/nodeconfig.proto";
 import "google/protobuf/timestamp.proto";
-
-option go_package = "github.com/stackforger/agent/internal/generated/grpc/agent/v1;agentv1";
 
 message Node {
   CloudProvider cloud_provider = 1;
@@ -31,6 +30,16 @@ message RecordActionOutcomeRequest {
 
 message RecordActionOutcomeResponse {}
 
-service ActionsService {
+message GetNodeConfigRequest {
+  CloudProvider cloud_provider = 1;
+  string cloud_instance_id = 2;
+}
+
+message GetNodeConfigResponse {
+  NodeConfig node_config = 1;
+}
+
+service NodeService {
+  rpc GetNodeConfig(GetNodeConfigRequest) returns (GetNodeConfigResponse) {}
   rpc RecordActionOutcome(RecordActionOutcomeRequest) returns (RecordActionOutcomeResponse) {}
 }
