@@ -3,12 +3,20 @@ syntax = "proto3";
 package agent.v1;
 
 import "agent/v1/shared.proto";
-import "agent/v1/nodeconfig.proto";
 import "google/protobuf/timestamp.proto";
+import "openbao/v1/nodeconfig.proto";
 
 message Node {
-  CloudProvider cloud_provider = 1;
-  string cloud_instance_id = 2;
+  NodeIdentity node_identity = 1;
+  string hostname = 2;
+  string private_ipv4 = 3;
+  string cloud_region = 4;
+}
+
+message NodeConfig {
+  oneof stack_config {
+    openbao.v1.Config openbao = 1;
+  }
 }
 
 enum ActionOutcome {
@@ -24,22 +32,22 @@ message RecordActionOutcomeRequest {
   ActionOutcome outcome = 4;
   string labels_json = 5;
   string error = 6;
-  Node node = 7;
+  NodeIdentity node_identity = 7;
   google.protobuf.Timestamp timestamp = 8;
 }
 
 message RecordActionOutcomeResponse {}
 
-message GetNodeConfigRequest {
-  CloudProvider cloud_provider = 1;
-  string cloud_instance_id = 2;
+message RegisterNodeRequest {
+  string stack_id = 1;
+  Node node = 2;
 }
 
-message GetNodeConfigResponse {
+message RegisterNodeResponse {
   NodeConfig node_config = 1;
 }
 
 service NodeService {
-  rpc GetNodeConfig(GetNodeConfigRequest) returns (GetNodeConfigResponse) {}
+  rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse) {}
   rpc RecordActionOutcome(RecordActionOutcomeRequest) returns (RecordActionOutcomeResponse) {}
 }

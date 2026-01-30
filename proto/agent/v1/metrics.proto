@@ -25,19 +25,11 @@ message Metrics {
   google.protobuf.Timestamp timestamp = 11;
 }
 
-message NodeInfo {
-  string hostname = 1;
-  string private_ipv4 = 2;
-  CloudProvider cloud_provider = 3;
-  string cloud_instance_id = 4;
-  string cloud_region = 5;
-}
-
 message PostMetricsRequest {
   string stack_id = 1;
   string agent_version = 2;
-  NodeInfo node_info = 3;
-  repeated Metrics metrics = 4;
+  NodeIdentity node_identity = 3;
+  repeated Metrics metrics = 5;
 }
 
 message PostMetricsResponse {}
