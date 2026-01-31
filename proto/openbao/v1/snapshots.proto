@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+message RegisterSnapshotRequest {
+  string stack_id = 1;
+  string uri = 2;
+  int64 bytes = 3;
+}
+
+message RegisterSnapshotResponse {}
+
+service SnapshotsService {
+  rpc RegisterSnapshot(RegisterSnapshotRequest) returns (RegisterSnapshotResponse) {}
+}
