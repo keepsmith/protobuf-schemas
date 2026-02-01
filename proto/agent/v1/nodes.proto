@@ -19,6 +19,29 @@ message NodeConfig {
   }
 }
 
+message ClaimActionTriggerRequest {
+  NodeIdentity node_identity = 1;
+  string stack_id = 2;
+}
+
+message ActionTrigger {
+  string id = 1;
+  string action_type = 2;
+  bytes body = 3;
+}
+
+message ClaimActionTriggerResponse {
+  optional ActionTrigger action_trigger = 1;
+}
+
+message UnclaimActionTriggerRequest {
+  NodeIdentity node_identity = 1;
+  string action_trigger_id = 2;
+  optional string error = 3;
+}
+
+message UnclaimActionTriggerResponse {}
+
 enum ActionOutcome {
   ACTION_OUTCOME_UNSPECIFIED = 0;
   ACTION_OUTCOME_SUCCESS = 1;
@@ -49,5 +72,7 @@ message RegisterNodeResponse {
 
 service NodeService {
   rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse) {}
+  rpc ClaimActionTrigger(ClaimActionTriggerRequest) returns (ClaimActionTriggerResponse) {}
+  rpc UnclaimActionTrigger(UnclaimActionTriggerRequest) returns (UnclaimActionTriggerResponse) {}
   rpc RecordActionOutcome(RecordActionOutcomeRequest) returns (RecordActionOutcomeResponse) {}
 }
