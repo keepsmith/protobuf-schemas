@@ -4,7 +4,8 @@ package agent.v1;
 
 enum CloudProvider {
   CLOUD_PROVIDER_UNSPECIFIED = 0;
-  CLOUD_PROVIDER_AWS = 1;
+  CLOUD_PROVIDER_LOCAL = 1;
+  CLOUD_PROVIDER_AWS = 2;
 }
 
 message NodeIdentity {
