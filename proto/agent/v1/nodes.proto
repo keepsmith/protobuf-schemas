@@ -37,7 +37,7 @@ message ClaimActionTriggerResponse {
 message UnclaimActionTriggerRequest {
   NodeIdentity node_identity = 1;
   string action_trigger_id = 2;
-  optional string error = 3;
+  string error = 3;
 }
 
 message UnclaimActionTriggerResponse {}
