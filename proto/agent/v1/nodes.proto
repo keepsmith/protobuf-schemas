@@ -21,7 +21,6 @@ message NodeConfig {
 
 message ClaimActionTriggerRequest {
   NodeIdentity node_identity = 1;
-  string stack_id = 2;
 }
 
 message ActionTrigger {
@@ -51,19 +50,17 @@ enum ActionOutcome {
 message RecordActionOutcomeRequest {
   string action_id = 1;
   string action_type = 2; // stack-specific
-  string stack_id = 3;
-  ActionOutcome outcome = 4;
-  string labels_json = 5;
-  string error = 6;
-  NodeIdentity node_identity = 7;
-  google.protobuf.Timestamp timestamp = 8;
+  ActionOutcome outcome = 3;
+  string labels_json = 4;
+  string error = 5;
+  NodeIdentity node_identity = 6;
+  google.protobuf.Timestamp timestamp = 7;
 }
 
 message RecordActionOutcomeResponse {}
 
 message RegisterNodeRequest {
-  string stack_id = 1;
-  Node node = 2;
+  Node node = 1;
 }
 
 message RegisterNodeResponse {

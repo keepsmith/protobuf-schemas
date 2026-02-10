@@ -26,10 +26,9 @@ message Metrics {
 }
 
 message PostMetricsRequest {
-  string stack_id = 1;
-  string agent_version = 2;
-  NodeIdentity node_identity = 3;
-  repeated Metrics metrics = 5;
+  string agent_version = 1;
+  NodeIdentity node_identity = 2;
+  repeated Metrics metrics = 3;
 }
 
 message PostMetricsResponse {}
