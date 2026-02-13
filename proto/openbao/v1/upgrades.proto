@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+message StartUpgradeRequest {
+  string upgrade_id = 1;
+}
+
+message StartUpgradeResponse {
+  string target_version = 1;
+}
+
+message CompleteUpgradeRequest {
+  string upgrade_id = 1;
+  string error = 2;
+}
+
+message CompleteUpgradeResponse {}
+
+service UpgradesService {
+  rpc StartUpgrade(StartUpgradeRequest) returns (StartUpgradeResponse) {}
+  rpc CompleteUpgrade(CompleteUpgradeRequest) returns (CompleteUpgradeResponse) {}
+}
