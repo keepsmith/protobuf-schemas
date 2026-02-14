@@ -1,0 +1,7 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+message NodeValidation {
+  string openbao_version = 1;
+}

@@ -5,6 +5,7 @@ package agent.v1;
 import "agent/v1/shared.proto";
 import "google/protobuf/timestamp.proto";
 import "openbao/v1/nodeconfig.proto";
+import "openbao/v1/nodevalidation.proto";
 
 message Node {
   NodeIdentity node_identity = 1;
@@ -59,6 +60,16 @@ message RecordActionOutcomeRequest {
 
 message RecordActionOutcomeResponse {}
 
+message ValidateNodeRequest {
+  NodeIdentity node_identity = 1;
+
+  oneof validation_data {
+    openbao.v1.NodeValidation openbao = 2;
+  }
+}
+
+message ValidateNodeResponse {}
+
 message RegisterNodeRequest {
   Node node = 1;
 }
@@ -68,6 +79,7 @@ message RegisterNodeResponse {
 }
 
 service NodeService {
+  rpc ValidateNode(ValidateNodeRequest) returns (ValidateNodeResponse) {}
   rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse) {}
   rpc ClaimActionTrigger(ClaimActionTriggerRequest) returns (ClaimActionTriggerResponse) {}
   rpc UnclaimActionTrigger(UnclaimActionTriggerRequest) returns (UnclaimActionTriggerResponse) {}
