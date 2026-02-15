@@ -2,13 +2,13 @@ syntax = "proto3";
 
 package agent.v1;
 
-import "agent/v1/shared.proto";
 import "google/protobuf/timestamp.proto";
 import "openbao/v1/nodeconfig.proto";
 import "openbao/v1/nodevalidation.proto";
+import "shared/v1/shared.proto";
 
 message Node {
-  NodeIdentity node_identity = 1;
+  shared.v1.NodeIdentity node_identity = 1;
   string hostname = 2;
   string private_ipv4 = 3;
   string cloud_region = 4;
@@ -21,7 +21,7 @@ message NodeConfig {
 }
 
 message ClaimActionTriggerRequest {
-  NodeIdentity node_identity = 1;
+  shared.v1.NodeIdentity node_identity = 1;
 }
 
 message ActionTrigger {
@@ -35,7 +35,7 @@ message ClaimActionTriggerResponse {
 }
 
 message UnclaimActionTriggerRequest {
-  NodeIdentity node_identity = 1;
+  shared.v1.NodeIdentity node_identity = 1;
   string action_trigger_id = 2;
   string error = 3;
 }
@@ -54,14 +54,14 @@ message RecordActionOutcomeRequest {
   ActionOutcome outcome = 3;
   string labels_json = 4;
   string error = 5;
-  NodeIdentity node_identity = 6;
+  shared.v1.NodeIdentity node_identity = 6;
   google.protobuf.Timestamp timestamp = 7;
 }
 
 message RecordActionOutcomeResponse {}
 
 message ValidateNodeRequest {
-  NodeIdentity node_identity = 1;
+  shared.v1.NodeIdentity node_identity = 1;
 
   oneof validation_data {
     openbao.v1.NodeValidation openbao = 2;
