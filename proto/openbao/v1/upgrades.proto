@@ -8,9 +8,16 @@ message GetUpgradeStatusRequest {
   shared.v1.NodeIdentity node_identity = 1;
 }
 
+enum DownloadSource {
+  DOWNLOAD_SOURCE_UNSPECIFIED = 0;
+  DOWNLOAD_SOURCE_GITHUB = 1;
+}
+
 message GetUpgradeStatusResponse {
   optional UpgradeStatus status = 1;
   string target_version = 2;
+  DownloadSource download_source = 3;
+  string download_path = 4;
 }
 
 enum UpgradeStatus {
