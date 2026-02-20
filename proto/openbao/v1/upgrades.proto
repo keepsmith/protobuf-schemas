@@ -18,6 +18,7 @@ message GetUpgradeStatusResponse {
   string target_version = 2;
   DownloadSource download_source = 3;
   string download_path = 4;
+  bool want_leader = 5;
 }
 
 enum UpgradeStatus {
