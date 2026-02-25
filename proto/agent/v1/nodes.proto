@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package agent.v1;
 
-import "google/protobuf/timestamp.proto";
 import "openbao/v1/nodeconfig.proto";
 import "openbao/v1/nodevalidation.proto";
 import "shared/v1/shared.proto";
@@ -19,46 +18,6 @@ message NodeConfig {
     openbao.v1.Config openbao = 1;
   }
 }
-
-message ClaimActionTriggerRequest {
-  shared.v1.NodeIdentity node_identity = 1;
-}
-
-message ActionTrigger {
-  string id = 1;
-  string action_type = 2;
-  bytes body = 3;
-}
-
-message ClaimActionTriggerResponse {
-  optional ActionTrigger action_trigger = 1;
-}
-
-message UnclaimActionTriggerRequest {
-  shared.v1.NodeIdentity node_identity = 1;
-  string action_trigger_id = 2;
-  string error = 3;
-}
-
-message UnclaimActionTriggerResponse {}
-
-enum ActionOutcome {
-  ACTION_OUTCOME_UNSPECIFIED = 0;
-  ACTION_OUTCOME_SUCCESS = 1;
-  ACTION_OUTCOME_FAILED = 2;
-}
-
-message RecordActionOutcomeRequest {
-  string action_id = 1;
-  string action_type = 2; // stack-specific
-  ActionOutcome outcome = 3;
-  string labels_json = 4;
-  string error = 5;
-  shared.v1.NodeIdentity node_identity = 6;
-  google.protobuf.Timestamp timestamp = 7;
-}
-
-message RecordActionOutcomeResponse {}
 
 message ValidateNodeRequest {
   shared.v1.NodeIdentity node_identity = 1;
@@ -81,7 +40,4 @@ message RegisterNodeResponse {
 service NodeService {
   rpc ValidateNode(ValidateNodeRequest) returns (ValidateNodeResponse) {}
   rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse) {}
-  rpc ClaimActionTrigger(ClaimActionTriggerRequest) returns (ClaimActionTriggerResponse) {}
-  rpc UnclaimActionTrigger(UnclaimActionTriggerRequest) returns (UnclaimActionTriggerResponse) {}
-  rpc RecordActionOutcome(RecordActionOutcomeRequest) returns (RecordActionOutcomeResponse) {}
 }

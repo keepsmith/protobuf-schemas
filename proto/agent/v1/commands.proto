@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package agent.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openbao/v1/commands.proto";
+import "shared/v1/shared.proto";
+
+message Command {
+  string id = 1;
+  google.protobuf.Timestamp created_at = 2;
+
+  oneof payload {
+    NopCommand nop = 10;
+
+    openbao.v1.CreateSnapshotCommand openbao_create_snapshot = 100;
+    openbao.v1.RestoreSnapshotCommand openbao_restore_snapshot = 101;
+    openbao.v1.RemoveSelfCommand openbao_remove_self = 110;
+  }
+}
+
+message NopCommand {}
+
+message NopResult {}
+
+message PollCommandRequest {
+  shared.v1.NodeIdentity node_identity = 1;
+}
+
+message PollCommandResponse {
+  optional Command command = 1;
+}
+
+message HeartbeatRequest {
+  string command_id = 1;
+}
+
+message HeartbeatResponse {}
+
+message CompleteCommandRequest {
+  string command_id = 1;
+}
+
+message CompleteCommandResponse {}
+
+service CommandService {
+  rpc PollCommand(PollCommandRequest) returns (PollCommandResponse) {}
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse) {}
+  rpc CompleteCommand(CompleteCommandRequest) returns (CompleteCommandResponse) {}
+}

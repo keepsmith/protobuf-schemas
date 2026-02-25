@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+// CreateSnapshotCommand instructs a node to create a snapshot.
+message CreateSnapshotCommand {
+  bool scheduled = 1;
+}
+
+// RestoreSnapshotCommand instructs a node to restore a snapshot.
+message RestoreSnapshotCommand {
+  string snapshot_id = 1;
+  string restore_id = 2;
+  string uri = 3;
+}
+
+// RemoveSelfCommand instructs a node to remove itself from the Raft cluster.
+message RemoveSelfCommand {}
