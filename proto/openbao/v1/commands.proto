@@ -14,5 +14,7 @@ message RestoreSnapshotCommand {
   string uri = 3;
 }
 
-// RemoveSelfCommand instructs a node to remove itself from the Raft cluster.
-message RemoveSelfCommand {}
+// RemovePeerCommand instructs a node to remove a peer from the Raft cluster.
+message RemovePeerCommand {
+  string server_id = 1;
+}

@@ -15,7 +15,7 @@ message Command {
 
     openbao.v1.CreateSnapshotCommand openbao_create_snapshot = 100;
     openbao.v1.RestoreSnapshotCommand openbao_restore_snapshot = 101;
-    openbao.v1.RemoveSelfCommand openbao_remove_self = 110;
+    openbao.v1.RemovePeerCommand openbao_remove_peer = 110;
   }
 }
 
