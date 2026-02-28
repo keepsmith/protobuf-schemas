@@ -18,3 +18,6 @@ message RestoreSnapshotCommand {
 message RemovePeerCommand {
   string server_id = 1;
 }
+
+// PrepareForShutdownCommand instructs a node to prepare for shutdown.
+message PrepareForShutdownCommand {}
