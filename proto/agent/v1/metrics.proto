@@ -19,8 +19,8 @@ message Metrics {
   double load_avg_1m = 5;
   double load_avg_5m = 6;
   double load_avg_15m = 7;
-  uint64 network_bytes_sent = 8;
-  uint64 network_bytes_received = 9;
+  double network_tx_bytes_per_sec = 8;
+  double network_rx_bytes_per_sec = 9;
   string custom_metrics_json = 10;
   google.protobuf.Timestamp timestamp = 11;
 }
