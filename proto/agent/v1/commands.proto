@@ -13,6 +13,8 @@ message Command {
   oneof payload {
     NopCommand nop = 10;
 
+    UpgradeAgentCommand upgrade_agent = 20;
+
     openbao.v1.CreateSnapshotCommand openbao_create_snapshot = 100;
     openbao.v1.RestoreSnapshotCommand openbao_restore_snapshot = 101;
     openbao.v1.RemovePeerCommand openbao_remove_peer = 110;
@@ -44,6 +46,10 @@ message CompleteCommandRequest {
 }
 
 message CompleteCommandResponse {}
+
+message UpgradeAgentCommand {
+  string download_url = 1;
+}
 
 service CommandService {
   rpc PollCommand(PollCommandRequest) returns (PollCommandResponse) {}
