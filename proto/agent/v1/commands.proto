@@ -43,6 +43,7 @@ message HeartbeatResponse {}
 message CompleteCommandRequest {
   string command_id = 1;
   map<string, string> labels = 2;
+  optional string error = 3;
 }
 
 message CompleteCommandResponse {}
