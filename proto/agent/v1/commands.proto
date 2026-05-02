@@ -19,6 +19,7 @@ message Command {
     openbao.v1.RestoreSnapshotCommand openbao_restore_snapshot = 101;
     openbao.v1.RemovePeerCommand openbao_remove_peer = 110;
     openbao.v1.PrepareForShutdownCommand openbao_prepare_for_shutdown = 120;
+    openbao.v1.UpgradeNodeCommand openbao_upgrade_node = 130;
   }
 }
 

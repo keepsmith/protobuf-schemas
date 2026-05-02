@@ -2,15 +2,11 @@ syntax = "proto3";
 
 package openbao.v1;
 
+import "openbao/v1/commands.proto";
 import "shared/v1/shared.proto";
 
 message GetUpgradeStatusRequest {
   shared.v1.NodeIdentity node_identity = 1;
-}
-
-enum DownloadSource {
-  DOWNLOAD_SOURCE_UNSPECIFIED = 0;
-  DOWNLOAD_SOURCE_GITHUB = 1;
 }
 
 message GetUpgradeStatusResponse {

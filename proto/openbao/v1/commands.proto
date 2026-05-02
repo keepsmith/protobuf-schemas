@@ -21,3 +21,16 @@ message RemovePeerCommand {
 
 // PrepareForShutdownCommand instructs a node to prepare for shutdown.
 message PrepareForShutdownCommand {}
+
+enum DownloadSource {
+  DOWNLOAD_SOURCE_UNSPECIFIED = 0;
+  DOWNLOAD_SOURCE_GITHUB = 1;
+}
+
+// UpgradeNodeCommand instructs an OpenBao node to upgrade its server version.
+message UpgradeNodeCommand {
+  string target_version = 1;
+  DownloadSource download_source = 2;
+  string download_path = 3;
+  bool want_leader = 4;
+}
