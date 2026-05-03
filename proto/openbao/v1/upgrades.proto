@@ -2,28 +2,7 @@ syntax = "proto3";
 
 package openbao.v1;
 
-import "openbao/v1/commands.proto";
 import "shared/v1/shared.proto";
-
-message GetUpgradeStatusRequest {
-  shared.v1.NodeIdentity node_identity = 1;
-}
-
-message GetUpgradeStatusResponse {
-  optional UpgradeStatus status = 1;
-  string target_version = 2;
-  DownloadSource download_source = 3;
-  string download_path = 4;
-  bool want_leader = 5;
-}
-
-enum UpgradeStatus {
-  UPGRADE_STATUS_UNSPECIFIED = 0;
-  UPGRADE_STATUS_PENDING = 1;
-  UPGRADE_STATUS_UPGRADING = 2;
-  UPGRADE_STATUS_COMPLETED = 3;
-  UPGRADE_STATUS_FAILED = 4;
-}
 
 message MarkUpgradeCompletedRequest {
   shared.v1.NodeIdentity node_identity = 1;
@@ -33,6 +12,5 @@ message MarkUpgradeCompletedRequest {
 message MarkUpgradeCompletedResponse {}
 
 service UpgradesService {
-  rpc GetUpgradeStatus(GetUpgradeStatusRequest) returns (GetUpgradeStatusResponse) {}
   rpc MarkUpgradeCompleted(MarkUpgradeCompletedRequest) returns (MarkUpgradeCompletedResponse) {}
 }
