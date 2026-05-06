@@ -32,5 +32,4 @@ message UpgradeNodeCommand {
   string target_version = 1;
   DownloadSource download_source = 2;
   string download_path = 3;
-  bool want_leader = 4;
 }
