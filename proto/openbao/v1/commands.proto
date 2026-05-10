@@ -12,6 +12,7 @@ message RestoreSnapshotCommand {
   string snapshot_id = 1;
   string restore_id = 2;
   string uri = 3;
+  optional string credentials_secret_version_id = 4;
 }
 
 // RemovePeerCommand instructs a node to remove a peer from the Raft cluster.
