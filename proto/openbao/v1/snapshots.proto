@@ -12,14 +12,6 @@ message RegisterSnapshotResponse {
   string snapshot_id = 1;
 }
 
-message NotifyRestoreCompletedRequest {
-  string snapshot_restore_id = 1;
-  string error = 2;
-}
-
-message NotifyRestoreCompletedResponse {}
-
 service SnapshotsService {
   rpc RegisterSnapshot(RegisterSnapshotRequest) returns (RegisterSnapshotResponse) {}
-  rpc NotifyRestoreCompleted(NotifyRestoreCompletedRequest) returns (NotifyRestoreCompletedResponse) {}
 }
