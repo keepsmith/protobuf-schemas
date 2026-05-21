@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+import "shared/v1/shared.proto";
+
+message RecordUploadAuditLogsRequest {
+  shared.v1.NodeIdentity node_identity = 1;
+  int64 uploaded_bytes = 2;
+  optional string upload_error = 3;
+}
+
+message RecordUploadAuditLogsResponse {}
+
+service AuditLogsService {
+  rpc RecordUploadAuditLogs(RecordUploadAuditLogsRequest) returns (RecordUploadAuditLogsResponse) {}
+}

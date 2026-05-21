@@ -33,3 +33,7 @@ message UpgradeNodeCommand {
   DownloadSource download_source = 2;
   string download_path = 3;
 }
+
+// RotateAuditLogsCommand instructs a node to rotate and upload the audit logs
+// to the data plane's audit logs bucket.
+message UploadAuditLogsCommand {}
