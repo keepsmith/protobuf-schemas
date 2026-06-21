@@ -11,6 +11,7 @@ message Node {
   string hostname = 2;
   string private_ipv4 = 3;
   string cloud_region = 4;
+  string instance_type = 5;
 }
 
 message NodeConfig {
