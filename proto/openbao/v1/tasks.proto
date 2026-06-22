@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+// CreateSnapshotTask instructs a node to create a snapshot.
+message CreateSnapshotTask {
+  bool scheduled = 1;
+}
+
+// RestoreSnapshotTask instructs a node to restore a snapshot.
+message RestoreSnapshotTask {
+  string snapshot_id = 1;
+  string uri = 2;
+  optional string credentials_secret_version_id = 3;
+}
+
+// RemovePeerTask instructs a node to remove a peer from the Raft cluster.
+message RemovePeerTask {
+  string server_id = 1;
+}
+
+// PrepareForShutdownTask instructs a node to prepare for shutdown.
+message PrepareForShutdownTask {}
+
+enum DownloadSource {
+  DOWNLOAD_SOURCE_UNSPECIFIED = 0;
+  DOWNLOAD_SOURCE_GITHUB = 1;
+}
+
+// UpgradeNodeTask instructs an OpenBao node to upgrade its server version.
+message UpgradeNodeTask {
+  string target_version = 1;
+  DownloadSource download_source = 2;
+  string download_path = 3;
+}
+
+// RotateAuditLogsTask instructs a node to rotate and upload the audit logs
+// to the data plane's audit logs bucket.
+message UploadAuditLogsTask {}

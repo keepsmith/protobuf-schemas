@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package agent.v1;
+
+import "google/protobuf/timestamp.proto";
+import "openbao/v1/tasks.proto";
+import "shared/v1/shared.proto";
+
+message Task {
+  string id = 1;
+  google.protobuf.Timestamp created_at = 2;
+
+  oneof payload {
+    NopTask nop = 10;
+
+    UpgradeAgentTask upgrade_agent = 20;
+
+    openbao.v1.CreateSnapshotTask openbao_create_snapshot = 100;
+    openbao.v1.RestoreSnapshotTask openbao_restore_snapshot = 101;
+    openbao.v1.RemovePeerTask openbao_remove_peer = 110;
+    openbao.v1.PrepareForShutdownTask openbao_prepare_for_shutdown = 120;
+    openbao.v1.UpgradeNodeTask openbao_upgrade_node = 130;
+    openbao.v1.UploadAuditLogsTask openbao_upload_audit_logs = 140;
+  }
+}
+
+message NopTask {}
+
+message NopResult {}
+
+message PollTaskRequest {
+  shared.v1.NodeIdentity node_identity = 1;
+}
+
+message PollTaskResponse {
+  optional Task task = 1;
+}
+
+message HeartbeatRequest {
+  string task_id = 1;
+}
+
+message HeartbeatResponse {}
+
+message CompleteTaskRequest {
+  string task_id = 1;
+  map<string, string> labels = 2;
+  optional string error = 3;
+}
+
+message CompleteTaskResponse {}
+
+message UpgradeAgentTask {
+  string download_url = 1;
+}
+
+service TaskService {
+  rpc PollTask(PollTaskRequest) returns (PollTaskResponse) {}
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse) {}
+  rpc CompleteTask(CompleteTaskRequest) returns (CompleteTaskResponse) {}
+}
