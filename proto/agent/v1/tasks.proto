@@ -13,8 +13,6 @@ message Task {
   oneof payload {
     NopTask nop = 10;
 
-    UpgradeAgentTask upgrade_agent = 20;
-
     openbao.v1.CreateSnapshotTask openbao_create_snapshot = 100;
     openbao.v1.RestoreSnapshotTask openbao_restore_snapshot = 101;
     openbao.v1.RemovePeerTask openbao_remove_peer = 110;
@@ -49,10 +47,6 @@ message CompleteTaskRequest {
 }
 
 message CompleteTaskResponse {}
-
-message UpgradeAgentTask {
-  string download_url = 1;
-}
 
 service TaskService {
   rpc PollTask(PollTaskRequest) returns (PollTaskResponse) {}
