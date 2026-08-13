@@ -38,7 +38,23 @@ message RegisterNodeResponse {
   NodeConfig node_config = 1;
 }
 
+enum NodeRegistrationStatus {
+  NODE_REGISTRATION_STATUS_UNSPECIFIED = 0;
+  NODE_REGISTRATION_STATUS_WAITING = 1;
+  NODE_REGISTRATION_STATUS_REGISTERED = 2;
+  NODE_REGISTRATION_STATUS_FAILED = 3;
+}
+
+message GetNodeRegistrationStatusRequest {
+  shared.v1.NodeIdentity node_identity = 1;
+}
+
+message GetNodeRegistrationStatusResponse {
+  NodeRegistrationStatus status = 1;
+}
+
 service NodeService {
   rpc ValidateNode(ValidateNodeRequest) returns (ValidateNodeResponse) {}
   rpc RegisterNode(RegisterNodeRequest) returns (RegisterNodeResponse) {}
+  rpc GetNodeRegistrationStatus(GetNodeRegistrationStatusRequest) returns (GetNodeRegistrationStatusResponse) {}
 }
