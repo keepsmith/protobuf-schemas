@@ -31,6 +31,7 @@ message PostMetricsRequest {
   shared.v1.NodeIdentity agent_identity = 2;
   repeated Metrics node_metrics = 3;
   string stack_metrics_json = 4;
+  google.protobuf.Timestamp stack_metrics_timestamp = 5;
 }
 
 message PostMetricsResponse {}
