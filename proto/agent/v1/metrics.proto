@@ -21,7 +21,7 @@ message Metrics {
   double load_avg_15m = 7;
   double network_tx_bytes_per_sec = 8;
   double network_rx_bytes_per_sec = 9;
-  string custom_metrics_json = 10;
+  string stack_metrics_json = 10;
   google.protobuf.Timestamp timestamp = 11;
   shared.v1.NodeIdentity node_identity = 12;
 }
@@ -30,6 +30,7 @@ message PostMetricsRequest {
   string agent_version = 1;
   shared.v1.NodeIdentity node_identity = 2;
   repeated Metrics metrics = 3;
+  string stack_metrics_json = 4;
 }
 
 message PostMetricsResponse {}
