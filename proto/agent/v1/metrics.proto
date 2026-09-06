@@ -28,8 +28,8 @@ message Metrics {
 
 message PostMetricsRequest {
   string agent_version = 1;
-  shared.v1.NodeIdentity node_identity = 2;
-  repeated Metrics metrics = 3;
+  shared.v1.NodeIdentity agent_identity = 2;
+  repeated Metrics node_metrics = 3;
   string stack_metrics_json = 4;
 }
 
