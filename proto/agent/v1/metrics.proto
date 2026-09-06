@@ -23,6 +23,7 @@ message Metrics {
   double network_rx_bytes_per_sec = 9;
   string custom_metrics_json = 10;
   google.protobuf.Timestamp timestamp = 11;
+  shared.v1.NodeIdentity node_identity = 12;
 }
 
 message PostMetricsRequest {
