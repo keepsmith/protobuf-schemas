@@ -3,6 +3,7 @@ syntax = "proto3";
 package agent.v1;
 
 import "google/protobuf/timestamp.proto";
+import "openbao/v1/metrics.proto";
 import "shared/v1/shared.proto";
 
 message DiskUsage {
@@ -11,7 +12,7 @@ message DiskUsage {
   uint64 used = 3;
 }
 
-message Metrics {
+message NodeMetrics {
   double cpu_percent = 1;
   uint64 memory_used_bytes = 2;
   uint64 memory_total_bytes = 3;
@@ -21,21 +22,31 @@ message Metrics {
   double load_avg_15m = 7;
   double network_tx_bytes_per_sec = 8;
   double network_rx_bytes_per_sec = 9;
-  string stack_metrics_json = 10;
+  reserved 10; // Deprecated custom_metrics_json
   google.protobuf.Timestamp timestamp = 11;
   shared.v1.NodeIdentity node_identity = 12;
 }
 
-message PostMetricsRequest {
+message PostNodeMetricsRequest {
   string agent_version = 1;
   shared.v1.NodeIdentity agent_identity = 2;
-  repeated Metrics node_metrics = 3;
-  string stack_metrics_json = 4;
-  google.protobuf.Timestamp stack_metrics_timestamp = 5;
+  repeated NodeMetrics node_metrics = 3;
 }
 
-message PostMetricsResponse {}
+message PostNodeMetricsResponse {}
+
+message PostStackMetricsRequest {
+  string agent_version = 1;
+  shared.v1.NodeIdentity agent_identity = 2;
+  oneof metrics {
+    openbao.v1.Metrics openbao = 3;
+  }
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+message PostStackMetricsResponse {}
 
 service MetricsService {
-  rpc PostMetrics(PostMetricsRequest) returns (PostMetricsResponse) {}
+  rpc PostNodeMetrics(PostNodeMetricsRequest) returns (PostNodeMetricsResponse) {}
+  rpc PostStackMetrics(PostStackMetricsRequest) returns (PostStackMetricsResponse) {}
 }

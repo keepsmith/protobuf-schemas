@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package openbao.v1;
+
+import "shared/v1/shared.proto";
+
+message Metrics {
+  RaftState raft_state = 1;
+  string raft_state_error = 2;
+  repeated NodeMetrics nodes = 3;
+}
+
+message Health {
+  bool initialized = 1;
+  bool sealed = 2;
+  bool standby = 3;
+  string version = 4;
+}
+
+// NodeMetrics is a node's own view of its health.
+message NodeMetrics {
+  shared.v1.NodeIdentity node_identity = 1;
+  Health health = 2;
+  string health_error = 3;
+}
+
+// RaftStateServer is the Raft cluster's consensus view of a node's health.
+message RaftStateServer {
+  bool healthy = 1;
+  string node_status = 2;
+}
+
+message RaftState {
+  bool healthy = 1;
+  string leader = 2;
+  int32 failure_tolerance = 3;
+  repeated string voters = 4;
+  map<string, RaftStateServer> servers = 5;
+}
