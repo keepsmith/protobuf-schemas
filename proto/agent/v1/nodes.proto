@@ -8,10 +8,17 @@ import "shared/v1/shared.proto";
 
 message Node {
   shared.v1.NodeIdentity node_identity = 1;
-  string hostname = 2;
-  string private_ipv4 = 3;
-  string cloud_region = 4;
-  string instance_type = 5;
+  NodeRole role = 2;
+  string hostname = 3;
+  string private_ipv4 = 4;
+  string cloud_region = 5;
+  string instance_type = 6;
+}
+
+enum NodeRole {
+  NODE_ROLE_UNSPECIFIED = 0;
+  NODE_ROLE_AGENT = 1;
+  NODE_ROLE_STACK = 2;
 }
 
 message NodeConfig {
