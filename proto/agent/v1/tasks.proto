@@ -27,7 +27,7 @@ message NopTask {}
 message NopResult {}
 
 message PollTaskRequest {
-  shared.v1.NodeIdentity node_identity = 1;
+  shared.v1.NodeIdentity agent_identity = 1;
 }
 
 message PollTaskResponse {
