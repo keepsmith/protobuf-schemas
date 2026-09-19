@@ -20,7 +20,9 @@ message RemovePeerTask {
 }
 
 // PrepareForShutdownTask instructs a node to prepare for shutdown.
-message PrepareForShutdownTask {}
+message PrepareForShutdownTask {
+  string cloud_instance_id = 1;
+}
 
 enum DownloadSource {
   DOWNLOAD_SOURCE_UNSPECIFIED = 0;
