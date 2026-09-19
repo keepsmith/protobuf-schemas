@@ -18,7 +18,6 @@ message Task {
     openbao.v1.RemovePeerTask openbao_remove_peer = 110;
     openbao.v1.PrepareForShutdownTask openbao_prepare_for_shutdown = 120;
     openbao.v1.UpgradeNodeTask openbao_upgrade_node = 130;
-    openbao.v1.UploadAuditLogsTask openbao_upload_audit_logs = 140;
   }
 }
 
