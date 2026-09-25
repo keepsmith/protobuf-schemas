@@ -23,15 +23,3 @@ message RemovePeerTask {
 message PrepareForShutdownTask {
   string cloud_instance_id = 1;
 }
-
-enum DownloadSource {
-  DOWNLOAD_SOURCE_UNSPECIFIED = 0;
-  DOWNLOAD_SOURCE_GITHUB = 1;
-}
-
-// UpgradeNodeTask instructs an OpenBao node to upgrade its server version.
-message UpgradeNodeTask {
-  string target_version = 1;
-  DownloadSource download_source = 2;
-  string download_path = 3;
-}

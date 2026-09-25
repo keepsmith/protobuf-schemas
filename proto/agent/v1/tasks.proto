@@ -17,7 +17,6 @@ message Task {
     openbao.v1.RestoreSnapshotTask openbao_restore_snapshot = 101;
     openbao.v1.RemovePeerTask openbao_remove_peer = 110;
     openbao.v1.PrepareForShutdownTask openbao_prepare_for_shutdown = 120;
-    openbao.v1.UpgradeNodeTask openbao_upgrade_node = 130;
   }
 }
 
