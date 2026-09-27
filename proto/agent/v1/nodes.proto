@@ -2,8 +2,8 @@ syntax = "proto3";
 
 package agent.v1;
 
-import "openbao/v1/nodeconfig.proto";
 import "openbao/v1/nodevalidation.proto";
+import "openbao/v1/stackconfig.proto";
 import "shared/v1/shared.proto";
 
 message Node {
@@ -21,8 +21,8 @@ enum NodeRole {
   NODE_ROLE_STACK = 2;
 }
 
-message NodeConfig {
-  oneof stack_config {
+message StackConfig {
+  oneof config {
     openbao.v1.Config openbao = 1;
   }
 }
@@ -42,7 +42,7 @@ message RegisterNodeRequest {
 }
 
 message RegisterNodeResponse {
-  NodeConfig node_config = 1;
+  optional StackConfig stack_config = 1; // agent-only
 }
 
 enum NodeRegistrationStatus {
