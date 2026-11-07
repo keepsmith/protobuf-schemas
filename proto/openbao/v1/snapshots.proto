@@ -6,6 +6,7 @@ message RegisterSnapshotRequest {
   string uri = 1;
   int64 bytes = 2;
   optional string credentials_secret_version_id = 3;
+  string task_id = 4;
 }
 
 message RegisterSnapshotResponse {
