@@ -1,5 +1,6 @@
 #!/bin/bash
 #MISE description="Check formatting of .proto files, print unformatted files and exit non-zero if any found"
+# SPDX-License-Identifier: MPL-2.0
 
 set -euo pipefail
 
