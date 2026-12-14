@@ -9,6 +9,7 @@ message RegisterSnapshotRequest {
   int64 bytes = 2;
   optional string credentials_secret_version_id = 3;
   string task_id = 4;
+  string cluster_id = 5;
 }
 
 message RegisterSnapshotResponse {
