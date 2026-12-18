@@ -13,7 +13,6 @@ message CreateSnapshotTask {
 message RestoreSnapshotTask {
   string snapshot_id = 1;
   string uri = 2;
-  optional string credentials_secret_version_id = 3;
 }
 
 // RemovePeerTask instructs a node to remove a peer from the Raft cluster.
