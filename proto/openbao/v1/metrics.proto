@@ -17,6 +17,7 @@ message Health {
   bool sealed = 2;
   bool standby = 3;
   string version = 4;
+  string cluster_id = 5;
 }
 
 // NodeMetrics is a node's own view of its health.
